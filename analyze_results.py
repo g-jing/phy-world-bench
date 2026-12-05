@@ -23,7 +23,7 @@ def parse_response(response):
             if ':' in line:
                 key, value = line.split(':', 1)
                 key = key.strip().strip('"')
-                value = value.strip().strip('"').strip(',')
+                value = value.strip().strip(',').strip().strip('"')
                 if value in ['Yes', 'No']:
                     result[key] = value
         return result
